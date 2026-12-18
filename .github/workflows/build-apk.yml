@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Ekstrak proyek dari ZIP
-        run: unzip -q ./*.zip -d proyek
+        run: unzip -q .github/workflows/ALMANU-2027-Proyek-APK.zip -d proyek
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: android-actions/setup-android@v3
