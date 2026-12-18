@@ -10,6 +10,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Ekstrak proyek dari ZIP
         run: unzip -q .github/workflows/ALMANU-2027-Proyek-APK.zip -d proyek
+      - name: Ganti ikon
+        run: |
+          R=proyek/almanu-apk/app/src/main/res
+          rm -rf $R/mipmap-anydpi-v26
+          mkdir -p $R/mipmap-xxxhdpi
+          cp icon.png $R/mipmap-xxxhdpi/ic_launcher.png
+          cp icon.png $R/mipmap-xxxhdpi/ic_launcher_round.png
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
